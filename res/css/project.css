@@ -130,3 +130,38 @@ footer h2 { text-align: left; font-size: 1.375rem; }
   #deployment .videos:first-of-type figure:last-child { width: 100%; }
   pre { font-size: .8rem; padding: .85rem; }
 }
+
+/* Make the poster itself clickable without covering the native controls. */
+.player { position: relative; }
+.play-cover {
+  position: absolute;
+  inset: 0 0 54px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+}
+.play-cover:focus-visible { outline: 3px solid #0071bc; outline-offset: 2px; }
+.play-cover::before,
+.play-cover::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 27px);
+  transform: translate(-50%, -50%);
+}
+.play-cover::before {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #ffffffbb;
+  background: #12171db8;
+}
+.play-cover::after {
+  margin-left: 2px;
+  border: 9px solid transparent;
+  border-right: 0;
+  border-left: 14px solid white;
+}
+.play-cover:hover::before { background: #005f9e; }
